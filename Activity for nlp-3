@@ -1,0 +1,31 @@
+from collections import Counter
+
+corpus = [
+    "I like NLP",
+    "I study NLP",
+    "I love Python"
+]
+
+words = []
+bigrams = []
+
+for s in corpus:
+    w = s.split()
+    words.extend(w)
+    for i in range(len(w)-1):
+        bigrams.append((w[i], w[i+1]))
+
+uni = Counter(words)
+bi = Counter(bigrams)
+
+total = len(words)
+
+w1 = input("Enter First Word: ")
+w2 = input("Enter Second Word: ")
+
+if bi[(w1, w2)] > 0:
+    prob = bi[(w1, w2)] / uni[w1]
+    print("Bigram Probability =", prob)
+else:
+    prob = uni[w2] / total if w2 in uni else 0
+    print("Backoff Unigram Probability =", prob)
