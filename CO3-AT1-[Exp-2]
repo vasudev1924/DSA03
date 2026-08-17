@@ -1,0 +1,26 @@
+def check_agreement(subject, verb):
+
+    subjects = {
+        "he": "singular",
+        "she": "singular",
+        "it": "singular",
+        "we": "plural"
+    }
+
+    verbs = {
+        "eats": "singular",
+        "sleeps": "singular",
+        "eat": "plural",
+        "sleep": "plural"
+    }
+
+    if subject in subjects and verb in verbs:
+        return subjects[subject] == verbs[verb]
+
+    return False
+
+
+subject = input("Enter subject: ")
+verb = input("Enter verb: ")
+
+print(check_agreement(subject, verb))
