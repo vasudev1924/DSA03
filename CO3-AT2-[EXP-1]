@@ -1,0 +1,33 @@
+def parse_cfg(sentence):
+    words = sentence.split()
+
+    if len(words) != 5:
+        return "Invalid Sentence"
+
+    det1, noun1, verb, det2, noun2 = words
+
+    det = ["the", "a"]
+    nouns = ["dog", "cat", "bone"]
+    verbs = ["chased", "found"]
+
+    if (det1 in det and noun1 in nouns and
+        verb in verbs and det2 in det and
+        noun2 in nouns):
+
+        tree = {
+            "S": {
+                "NP": {"Det": det1, "N": noun1},
+                "VP": {
+                    "V": verb,
+                    "NP": {"Det": det2, "N": noun2}
+                }
+            }
+        }
+
+        return tree
+
+    return "Invalid Sentence"
+
+
+sentence = input("Enter a sentence: ")
+print(parse_cfg(sentence))
