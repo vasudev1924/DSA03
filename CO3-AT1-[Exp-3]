@@ -1,0 +1,27 @@
+def sentence_probability(sentence):
+
+    np = {
+        "Tom": 0.7,
+        "Ann": 0.3
+    }
+
+    vp = {
+        "sings": 0.4,
+        "dances": 0.6
+    }
+
+    words = sentence.split()
+
+    if len(words) != 2:
+        return 0.0
+
+    subject, action = words
+
+    if subject in np and action in vp:
+        return 1.0 * np[subject] * vp[action]
+
+    return 0.0
+
+
+sentence = input("Enter a sentence: ")
+print(sentence_probability(sentence))
